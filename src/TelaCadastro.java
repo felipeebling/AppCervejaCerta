@@ -1,8 +1,11 @@
 import javax.swing.JPanel;
 import net.miginfocom.swing.MigLayout;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import javax.swing.JButton;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
 
 public class TelaCadastro extends JPanel {
 
@@ -18,6 +21,33 @@ public class TelaCadastro extends JPanel {
 	/**
 	 * Create the panel.
 	 */
+	
+	public void cadastro() {
+		
+		if(txtEmail.getText().isEmpty() ||  txtSenha.getText().isEmpty()  ||  txtNome.getText().isEmpty()) {
+			JOptionPane.showMessageDialog (null, "Precha os campos, ou voce ja bebeu?");
+		}else {
+			
+			
+			Usuario u = new Usuario(
+					txtNome.getText().trim()
+				   ,txtEmail.getText().toLowerCase()
+				   ,txtSenha.getText().trim());
+			UsuarioDAO ud = new UsuarioDAO();
+			if(ud.adicionar(u)) 
+				JOptionPane.showMessageDialog (null, "Usuario cadastrado!!");
+			else
+				JOptionPane.showMessageDialog (null, "Erro ao cadastrar!!!!!");
+			
+			TelaLogin login = new TelaLogin();
+			login.setVisible(true);
+			
+		}
+		
+		
+		
+		
+	}
 	public TelaCadastro() {
 
 		createContents();
@@ -47,6 +77,14 @@ public class TelaCadastro extends JPanel {
 		this.txtSenha.setColumns(10);
 		
 		this.btCadastrarUsuario = new JButton("Cadastrar");
+		btCadastrarUsuario.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				cadastro();
+				
+				
+			
+			}
+		});
 		add(this.btCadastrarUsuario, "cell 0 6");
 	}
 	

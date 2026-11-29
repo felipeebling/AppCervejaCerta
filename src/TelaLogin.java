@@ -5,6 +5,7 @@ import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 import net.miginfocom.swing.MigLayout;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
@@ -15,10 +16,10 @@ public class TelaLogin extends JFrame {
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
 	private JLabel lblNewLabel;
-	private JTextField textField;
+	private JTextField txtEmail;
 	private JLabel lblNewLabel_1;
 	private JLabel lblNewLabel_2;
-	private JTextField textField_1;
+	private JTextField txtSenha;
 	private JButton btLogin;
 	private JButton btCadastro;
 
@@ -41,6 +42,31 @@ public class TelaLogin extends JFrame {
 	/**
 	 * Create the frame.
 	 */
+	
+	public void Loguin(){
+		UsuarioDAO ud = new UsuarioDAO();
+		
+		
+		 if(txtEmail.getText().isEmpty() || txtSenha.getText().isEmpty()) {
+			JOptionPane.showInternalMessageDialog(null, "ta bebado e esqueceu de completar!!");
+		 }else{
+			 
+			 Usuario u = ud.login(txtEmail.getText().trim(), txtSenha.getText());
+			 
+			 if	(u == null) {
+				 JOptionPane.showInternalMessageDialog(null, "Nao encontramo seu cadastro, verifique email e senha");
+			 }else {
+				 JOptionPane.showInternalMessageDialog(null, "Alcolotra nao mais anonimo");
+				  TelaPrincipal tPrincipal = new TelaPrincipal(u);
+				 tPrincipal.setVisible(true);
+				 
+			 }
+			 
+		 }
+		 
+		 
+		
+	}
 	public TelaLogin() {
 
 		createContents();
@@ -56,21 +82,26 @@ public class TelaLogin extends JFrame {
 		this.lblNewLabel = new JLabel("Bem vindo !");
 		this.contentPane.add(this.lblNewLabel, "cell 0 0");
 		
-		this.lblNewLabel_1 = new JLabel("Digite seu usuario: ");
+		this.lblNewLabel_1 = new JLabel("Digite seu email: ");
 		this.contentPane.add(this.lblNewLabel_1, "cell 0 1");
 		
-		this.textField = new JTextField();
-		this.contentPane.add(this.textField, "cell 0 2,growx");
-		this.textField.setColumns(10);
+		this.txtEmail = new JTextField();
+		this.contentPane.add(this.txtEmail, "cell 0 2,growx");
+		this.txtEmail.setColumns(10);
 		
 		this.lblNewLabel_2 = new JLabel("Digite sua senha:");
 		this.contentPane.add(this.lblNewLabel_2, "cell 0 3");
 		
-		this.textField_1 = new JTextField();
-		this.contentPane.add(this.textField_1, "cell 0 4,growx");
-		this.textField_1.setColumns(10);
+		this.txtSenha = new JTextField();
+		this.contentPane.add(this.txtSenha, "cell 0 4,growx");
+		this.txtSenha.setColumns(10);
 		
-		this.btLogin = new JButton("Login");
+		this.btLogin = new JButton("Logar");
+		btLogin.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				Loguin();
+			}
+		});
 		this.contentPane.add(this.btLogin, "flowx,cell 0 5");
 		
 		this.btCadastro = new JButton("Não tenho cadastro");
