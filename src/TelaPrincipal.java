@@ -60,6 +60,15 @@ public class TelaPrincipal extends JFrame {
 		mnNewMenu_1.add(btComparar);
 		
 		JMenuItem BtRegistro = new JMenuItem("Registrar");
+		BtRegistro.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				TelaCadastroCerveja tela = new TelaCadastroCerveja();
+		        tela.setVisible(true);
+			}
+		});
+		
+		
+		
 		BtRegistro.setFont(new Font("Arial", Font.PLAIN, 12));
 		mnNewMenu_1.add(BtRegistro);
 		
