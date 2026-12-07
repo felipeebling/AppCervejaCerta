@@ -53,27 +53,27 @@ public class TelaCadastro extends JPanel {
 		createContents();
 	}
 	private void createContents() {
-		setLayout(new MigLayout("", "[grow]", "[][][][][][][]"));
+		setLayout(new MigLayout("", "[grow][grow][grow]", "[][][][][][][][][]"));
 		
 		this.lblNewLabel = new JLabel("Digite seu nome:");
-		add(this.lblNewLabel, "cell 0 0");
+		add(this.lblNewLabel, "cell 1 2");
 		
 		this.txtNome = new JTextField();
-		add(this.txtNome, "cell 0 1,growx");
+		add(this.txtNome, "cell 1 3,growx");
 		this.txtNome.setColumns(10);
 		
 		this.lblNewLabel_2 = new JLabel("Digite seu email:");
-		add(this.lblNewLabel_2, "cell 0 2");
+		add(this.lblNewLabel_2, "cell 1 4");
 		
 		this.txtEmail = new JTextField();
-		add(this.txtEmail, "cell 0 3,growx");
+		add(this.txtEmail, "cell 1 5,growx");
 		this.txtEmail.setColumns(10);
 		
 		this.lblNewLabel_1 = new JLabel("Digite sua senha:");
-		add(this.lblNewLabel_1, "cell 0 4");
+		add(this.lblNewLabel_1, "cell 1 6");
 		
 		this.txtSenha = new JTextField();
-		add(this.txtSenha, "cell 0 5,growx");
+		add(this.txtSenha, "cell 1 7,growx");
 		this.txtSenha.setColumns(10);
 		
 		this.btCadastrarUsuario = new JButton("Cadastrar");
@@ -85,7 +85,7 @@ public class TelaCadastro extends JPanel {
 			
 			}
 		});
-		add(this.btCadastrarUsuario, "cell 0 6");
+		add(this.btCadastrarUsuario, "cell 1 8,alignx center");
 	}
 	
 

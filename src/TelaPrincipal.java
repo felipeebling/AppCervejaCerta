@@ -12,6 +12,7 @@ import javax.swing.JMenuItem;
 import com.jgoodies.forms.factories.DefaultComponentFactory;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import javax.swing.ImageIcon;
 
 public class TelaPrincipal extends JFrame {
 
@@ -28,6 +29,8 @@ public class TelaPrincipal extends JFrame {
 				try {
 					TelaPrincipal frame = new TelaPrincipal(usuario);
 					frame.setVisible(true);
+					frame.setLocationRelativeTo(null);
+					frame.setSize(600, 600);
 				} catch (Exception e) {
 					e.printStackTrace();
 				}
@@ -41,7 +44,7 @@ public class TelaPrincipal extends JFrame {
 	public TelaPrincipal(Usuario u) {
 		usuario = u;
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 478, 321);
+		setBounds(200, 200, 400, 400);
 		
 		JMenuBar menuBar = new JMenuBar();
 		setJMenuBar(menuBar);
@@ -94,19 +97,22 @@ public class TelaPrincipal extends JFrame {
 		mntmNewMenuItem.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				TelaLogin tLogin = new TelaLogin();
-				tLogin.setVisible(true);
-				
+				tLogin.setVisible(true);				
 			}
 		});
 		btMeuPerfil.add(mntmNewMenuItem);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
-		contentPane.setLayout(new MigLayout("", "[][grow][]", "[][][][grow]"));
+		contentPane.setLayout(new MigLayout("", "[][grow][]", "[][][][grow][]"));
 		
-		JLabel lblNewLabel = new JLabel("Bem vindo " + usuario.getNome());
+		JLabel lblNewLabel = new JLabel("Bem vindo Felipe");
 		lblNewLabel.setFont(new Font("Arial", Font.PLAIN, 22));
 		contentPane.add(lblNewLabel, "cell 1 2,alignx center");
+		
+		JLabel lblNewLabel_1 = new JLabel("");
+		lblNewLabel_1.setIcon(new ImageIcon(TelaPrincipal.class.getResource("/Imagens/iconeprincipal.png")));
+		contentPane.add(lblNewLabel_1, "cell 1 3");
 
 	}
 

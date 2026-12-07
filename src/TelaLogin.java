@@ -10,6 +10,7 @@ import javax.swing.JTextField;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import javax.swing.ImageIcon;
 
 public class TelaLogin extends JFrame {
 
@@ -22,6 +23,7 @@ public class TelaLogin extends JFrame {
 	private JTextField txtSenha;
 	private JButton btLogin;
 	private JButton btCadastro;
+	private JLabel lblNewLabel_3;
 
 	/**
 	 * Launch the application.
@@ -32,6 +34,7 @@ public class TelaLogin extends JFrame {
 				try {
 					TelaLogin frame = new TelaLogin();
 					frame.setVisible(true);
+					frame.setLocationRelativeTo(null);
 				} catch (Exception e) {
 					e.printStackTrace();
 				}
@@ -73,27 +76,31 @@ public class TelaLogin extends JFrame {
 	}
 	private void createContents() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 450, 300);
+		setBounds(200, 200, 450, 400);
 		this.contentPane = new JPanel();
 		this.contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(this.contentPane);
-		this.contentPane.setLayout(new MigLayout("", "[grow]", "[][][][][][]"));
+		this.contentPane.setLayout(new MigLayout("", "[grow]", "[][][][][][][][]"));
+		
+		lblNewLabel_3 = new JLabel("");
+		lblNewLabel_3.setIcon(new ImageIcon(TelaLogin.class.getResource("/Imagens/cerveja (1).png")));
+		contentPane.add(lblNewLabel_3, "cell 0 0 1 2,alignx center");
 		
 		this.lblNewLabel = new JLabel("Bem vindo !");
-		this.contentPane.add(this.lblNewLabel, "cell 0 0");
+		this.contentPane.add(this.lblNewLabel, "cell 0 2,alignx center");
 		
 		this.lblNewLabel_1 = new JLabel("Digite seu email: ");
-		this.contentPane.add(this.lblNewLabel_1, "cell 0 1");
+		this.contentPane.add(this.lblNewLabel_1, "cell 0 3");
 		
 		this.txtEmail = new JTextField();
-		this.contentPane.add(this.txtEmail, "cell 0 2,growx");
+		this.contentPane.add(this.txtEmail, "cell 0 4,growx");
 		this.txtEmail.setColumns(10);
 		
 		this.lblNewLabel_2 = new JLabel("Digite sua senha:");
-		this.contentPane.add(this.lblNewLabel_2, "cell 0 3");
+		this.contentPane.add(this.lblNewLabel_2, "cell 0 5");
 		
 		this.txtSenha = new JTextField();
-		this.contentPane.add(this.txtSenha, "cell 0 4,growx");
+		this.contentPane.add(this.txtSenha, "cell 0 6,growx");
 		this.txtSenha.setColumns(10);
 		
 		this.btLogin = new JButton("Logar");
@@ -102,7 +109,7 @@ public class TelaLogin extends JFrame {
 				Loguin();
 			}
 		});
-		this.contentPane.add(this.btLogin, "flowx,cell 0 5");
+		this.contentPane.add(this.btLogin, "flowx,cell 0 7,alignx center");
 		
 		this.btCadastro = new JButton("Não tenho cadastro");
 		this.btCadastro.addActionListener(new ActionListener() {
@@ -112,7 +119,7 @@ public class TelaLogin extends JFrame {
 				
 			}
 		});
-		this.contentPane.add(this.btCadastro, "cell 0 5");
+		this.contentPane.add(this.btCadastro, "cell 0 7");
 	}
 
 }
