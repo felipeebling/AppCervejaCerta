@@ -64,7 +64,34 @@ public Usuario login(String nome, String senha) {
 	}
 }
 
+public boolean alteraUsuario(Usuario user) {
+	
+	String sql = "update usuario set nome = ? , email = ?,  senha = ? where id = ?";
+	boolean retorno = true;
+	
+	try {
+		PreparedStatement stmt = (PreparedStatement) this.conexao.prepareStatement(sql);
+	
+		stmt.setString(1, user.getNome());
+		stmt.setString(2, user.getEmail());
+		stmt.setString(3, user.getSenha());
+		stmt.setInt(4, user.getId());
 
+		retorno = stmt.execute();
+		stmt.close();
+		
+		return retorno;
+		
+	} catch (SQLException e) {
+		System.out.print(e);
+		return retorno;
+		
+	}
+	
+	
+	
+	
+}
 
 	
 }
