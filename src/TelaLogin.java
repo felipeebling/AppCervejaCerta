@@ -51,17 +51,17 @@ public class TelaLogin extends JFrame {
 		
 		
 		 if(txtEmail.getText().isEmpty() || txtSenha.getText().isEmpty()) {
-			JOptionPane.showInternalMessageDialog(null, "ta bebado e esqueceu de completar!!");
+			JOptionPane.showMessageDialog(null, "ta bebado e esqueceu de completar!!");
 		 }else{
 			 
-			 Usuario u = ud.login(txtEmail.getText().trim(), txtSenha.getText());
+			 Usuario u = ud.login(txtEmail.getText().trim().toLowerCase(), txtSenha.getText());
 			 
 			 if	(u == null) {
-				 JOptionPane.showInternalMessageDialog(null, "Nao encontramo seu cadastro, verifique email e senha");
+				 JOptionPane.showMessageDialog(null, "Nao encontramo seu cadastro, verifique email e senha");
 			 }else {
-				 JOptionPane.showInternalMessageDialog(null, "Alcolotra nao mais anonimo");
+				 JOptionPane.showMessageDialog(null, "Alcolotra nao mais anonimo ::  " + u.toString());
 				  TelaPrincipal tPrincipal = new TelaPrincipal(u);
-				 tPrincipal.setVisible(true);
+				   tPrincipal.setVisible(true);
 				 
 			 }
 			 
@@ -114,8 +114,10 @@ public class TelaLogin extends JFrame {
 		this.btCadastro = new JButton("Não tenho cadastro");
 		this.btCadastro.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				setContentPane(new TelaCadastro());
-				setVisible(true);
+				TelaCadastro tela = new TelaCadastro();
+				tela.setLocationRelativeTo(null);
+				tela.setVisible(true);
+				dispose();
 				
 			}
 		});

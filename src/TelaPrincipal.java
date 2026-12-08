@@ -42,7 +42,8 @@ public class TelaPrincipal extends JFrame {
 	 * Create the frame.
 	 */
 	public TelaPrincipal(Usuario u) {
-		usuario = u;
+		usuario  =  u;
+		
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(200, 200, 400, 400);
 		
@@ -62,8 +63,8 @@ public class TelaPrincipal extends JFrame {
 		JMenuItem BtRegistro = new JMenuItem("Registrar");
 		BtRegistro.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				TelaCadastroCerveja tela = new TelaCadastroCerveja();
-		        tela.setVisible(true);
+				//elaCadastroCerveja tela = new TelaCadastroCerveja();
+		       // tela.setVisible(true);
 			}
 		});
 		
@@ -100,6 +101,13 @@ public class TelaPrincipal extends JFrame {
 		menuBar.add(btMeuPerfil);
 		
 		JMenuItem btPerfilAlterar = new JMenuItem("Alterar");
+		btPerfilAlterar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				setContentPane(new TelaPerfil(usuario) );
+				setVisible(true);
+				
+			}
+		});
 		btMeuPerfil.add(btPerfilAlterar);
 		
 		JMenuItem mntmNewMenuItem = new JMenuItem("Logout");
@@ -115,7 +123,7 @@ public class TelaPrincipal extends JFrame {
 		setContentPane(contentPane);
 		contentPane.setLayout(new MigLayout("", "[][grow][]", "[][][][grow][]"));
 		
-		JLabel lblNewLabel = new JLabel("Bem vindo Felipe");
+		JLabel lblNewLabel = new JLabel("Bem vindo " + usuario.getNome());
 		lblNewLabel.setFont(new Font("Arial", Font.PLAIN, 22));
 		contentPane.add(lblNewLabel, "cell 1 2,alignx center");
 		
