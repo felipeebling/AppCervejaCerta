@@ -62,11 +62,12 @@ public class TelaLogin extends JFrame {
 				 JOptionPane.showMessageDialog(null, "Alcolotra nao mais anonimo ::  " + u.toString());
 				  TelaPrincipal tPrincipal = new TelaPrincipal(u);
 				   tPrincipal.setVisible(true);
+				   dispose();
 				 
 			 }
 			 
 		 }
-		 
+		  
 		 
 		
 	}
@@ -83,7 +84,7 @@ public class TelaLogin extends JFrame {
 		this.contentPane.setLayout(new MigLayout("", "[grow]", "[][][][][][][][]"));
 		
 		lblNewLabel_3 = new JLabel("");
-		lblNewLabel_3.setIcon(new ImageIcon(TelaLogin.class.getResource("/Imagens/cerveja (1).png")));
+		lblNewLabel_3.setIcon(new ImageIcon(TelaLogin.class.getResource("/Imagens/logo_login.png")));
 		contentPane.add(lblNewLabel_3, "cell 0 0 1 2,alignx center");
 		
 		this.lblNewLabel = new JLabel("Bem vindo !");
@@ -107,7 +108,7 @@ public class TelaLogin extends JFrame {
 		btLogin.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				Loguin();
-			}
+			} 
 		});
 		this.contentPane.add(this.btLogin, "flowx,cell 0 7,alignx center");
 		

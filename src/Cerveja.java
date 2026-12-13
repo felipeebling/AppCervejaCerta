@@ -6,25 +6,37 @@ public class Cerveja {
 	private double teorAlcolico;
 	private int ibu;
 	private String paisOrigem;
+	private String fabricante;
 	private String dataDesgustacao;
 	private String localDesgustacao;
 	private double avaliacao;
 	private String comentarios;
+	private int idUsuario;
 	
-	public Cerveja() {}
+	public Cerveja() {} 
 	
-	public Cerveja(String nome, String tipo, double teorAlcolico, int ibu, String paisOrigem, String dataDesgustacao,
-			String localDesgustacao, double avaliacao, String comentarios) {
+	public Cerveja(String nome, String tipo, double teorAlcolico, int ibu, String paisOrigem, String fabricante,
+			String dataDesgustacao, String localDesgustacao, double avaliacao, String comentarios) {
 		super();
 		this.nome = nome;
 		this.tipo = tipo;
 		this.teorAlcolico = teorAlcolico;
 		this.ibu = ibu;
 		this.paisOrigem = paisOrigem;
+		this.fabricante = fabricante;
 		this.dataDesgustacao = dataDesgustacao;
 		this.localDesgustacao = localDesgustacao;
 		this.avaliacao = avaliacao;
 		this.comentarios = comentarios;
+	}
+	
+	
+	public int getIdUsuario() {
+	    return idUsuario;
+	}
+
+	public void setIdUsuario(int idUsuario) {
+	    this.idUsuario = idUsuario;
 	}
 	public int getId() {
 		return id;
@@ -62,6 +74,12 @@ public class Cerveja {
 	public void setPaisOrigem(String paisOrigem) {
 		this.paisOrigem = paisOrigem;
 	}
+	public String getFabricante() {
+		return fabricante;
+	}
+	public void setFabricante(String fabricante) {
+		this.fabricante = fabricante;
+	}
 	public String getDataDesgustacao() {
 		return dataDesgustacao;
 	}
@@ -89,8 +107,9 @@ public class Cerveja {
 	@Override
 	public String toString() {
 		return "Cerveja [id=" + id + ", nome=" + nome + ", tipo=" + tipo + ", teorAlcolico=" + teorAlcolico + ", ibu="
-				+ ibu + ", paisOrigem=" + paisOrigem + ", dataDesgustacao=" + dataDesgustacao + ", localDesgustacao="
-				+ localDesgustacao + ", avaliacao=" + avaliacao + ", comentarios=" + comentarios + "]";
+				+ ibu + ", paisOrigem=" + paisOrigem + ", fabricante=" + fabricante + ", dataDesgustacao="
+				+ dataDesgustacao + ", localDesgustacao=" + localDesgustacao + ", avaliacao=" + avaliacao
+				+ ", comentarios=" + comentarios + "]";
 	}
 	
 	

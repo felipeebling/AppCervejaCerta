@@ -22,7 +22,7 @@ public class TelaCadastro extends JFrame {
 	private JLabel lblNewLabel_2;
 	private JTextField txtSenha;
 	private JButton btCadastrarUsuario;
-	private JButton btCadastrarUsuario_1;
+	private JButton btCadastrarUsuario_1; 
 
 	public void cadastro() {
 		if (txtEmail.getText().isEmpty() || txtSenha.getText().isEmpty() || txtNome.getText().isEmpty()) {

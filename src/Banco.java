@@ -10,7 +10,7 @@ private Banco() {}
 		public static Connection getConexao() {
 	        try {
 	            return DriverManager.getConnection("jdbc:mysql://localhost/cerveja", "root", "");
-	        } catch (SQLException e) {
+	        } catch (SQLException e) { 
 	            throw new RuntimeException(e);
 	        }
 	    }
