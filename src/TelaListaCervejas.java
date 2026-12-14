@@ -125,13 +125,15 @@ public class TelaListaCervejas extends JPanel {
 
 		DefaultTableModel modelo = new DefaultTableModel();
 
-		modelo.addColumn("ID");
-		modelo.addColumn("Nome");
-		modelo.addColumn("Tipo");
-		modelo.addColumn("Nota");
-		modelo.addColumn("Data");
+		
 
-		table.setModel(modelo);
+		table.setModel(new DefaultTableModel(
+			new Object[][] {
+			},
+			new String[] {
+				"ID", "Nome", "Tipo", "Nota", "Data"
+			}
+		));
 
 		JScrollPane scrollPane = new JScrollPane(table);
 		add(scrollPane, "cell 0 6 3 1,grow");
@@ -147,13 +149,13 @@ public class TelaListaCervejas extends JPanel {
 		btExcluir.setForeground(new Color(255, 255, 255));
 		btExcluir.setContentAreaFilled(false);
 		btExcluir.setOpaque(true);
-		add(btExcluir,"flowx,cell 0 7 3 1,alignx center,w 150!");
+		add(btExcluir,"flowx,cell 0 7 3 1,alignx center,w 150");
 		
 		JButton btVer = new JButton("Ver");
 		btVer.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				alterar();
-				
+			 
 				
 			}
 		});
@@ -161,13 +163,7 @@ public class TelaListaCervejas extends JPanel {
 		btVer.setForeground(new Color(255, 255, 255));
 		btVer.setContentAreaFilled(false);
 		btVer.setOpaque(true);
-		add(btVer,"cell 0 7 3 1,w 150!");
-		
-		table.getColumnModel().getColumn(0).setMaxWidth(40);  
-		table.getColumnModel().getColumn(1).setPreferredWidth(180); 
-		table.getColumnModel().getColumn(2).setPreferredWidth(230); 
-		table.getColumnModel().getColumn(3).setMaxWidth(60);  
-		table.getColumnModel().getColumn(4).setPreferredWidth(100);
+		add(btVer,"cell 0 7 3 1,w 150");
 		pesquisar();
 		
 		

@@ -18,7 +18,7 @@ public class TelaComparacao extends JPanel {
 	private LinkedList<Cerveja> listaceva;
 	private JComboBox<String> combo1 = new JComboBox<String>();
 	private JComboBox<String> combo2 = new JComboBox<String>();
-	private JTable table = new JTable();
+	private JTable table = new JTable(); 
 
 	public TelaComparacao(Usuario u) {
 		setBackground(new Color(255, 248, 231));
@@ -27,6 +27,8 @@ public class TelaComparacao extends JPanel {
 		
 		CervejaDao cd = new CervejaDao();
 		listaceva = cd.listar(u.getId());
+		
+		
 		for (Cerveja c : listaceva) {
 			combo1.addItem(c.getNome() + " - " + c.getDataDesgustacao());
 			combo2.addItem(c.getNome() + " - " + c.getDataDesgustacao());
