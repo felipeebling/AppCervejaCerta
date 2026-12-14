@@ -75,7 +75,7 @@ public class TelaListaCervejas extends JPanel {
 		add(lbNome, "cell 0 0,alignx center");
 		
 		nomeCeva = new JTextField();
-		add(nomeCeva, "cell 1 0,growx");
+		add(nomeCeva, "cell 1 0 2 1,growx");
 		nomeCeva.setColumns(10);
 		
 		JLabel lbData = new JLabel("Data");
@@ -83,27 +83,27 @@ public class TelaListaCervejas extends JPanel {
 		
 		data = new JTextField();
 		data.setColumns(10);
-		add(data, "cell 1 1,growx");
+		add(data, "cell 1 1 2 1,growx");
 		
 		JLabel lbEstilo = new JLabel("Tipo");
 		add(lbEstilo, "cell 0 2,alignx center");
 		
 		
-		add(comboBox, "cell 1 2,growx");
+		add(comboBox, "cell 1 2 2 1,growx");
 		
 		JLabel lblPais = new JLabel("Pais");
 		add(lblPais, "cell 0 3,alignx center");
 		
 		paisOrigem = new JTextField();
 		paisOrigem.setColumns(10);
-		add(paisOrigem, "cell 1 3,growx");
+		add(paisOrigem, "cell 1 3 2 1,growx");
 		
 		JLabel lblNota = new JLabel("Nota minima");
 		add(lblNota, "cell 0 4,alignx center");
 		
 		notaMinima = new JTextField();
 		notaMinima.setColumns(10);
-		add(notaMinima, "cell 1 4,growx");
+		add(notaMinima, "cell 1 4 2 1,growx");
 		
 		JButton btPesquisar = new JButton("Pesquisar");
 		btPesquisar.addActionListener(new ActionListener() {
@@ -120,7 +120,7 @@ public class TelaListaCervejas extends JPanel {
 		btPesquisar.setForeground(new Color(255, 255, 255));
 		btPesquisar.setContentAreaFilled(false);
 		btPesquisar.setOpaque(true);
-		add(btPesquisar,"cell 0 5 2 1,alignx center,w 150!");
+		add(btPesquisar,"cell 0 5 3 1,width 150!,alignx center");
 		table = new JTable();
 
 		DefaultTableModel modelo = new DefaultTableModel();

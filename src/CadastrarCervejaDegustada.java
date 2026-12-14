@@ -195,7 +195,7 @@ public class CadastrarCervejaDegustada extends JPanel {
 		btnNewButton.setForeground(new Color(255, 255, 255));
 		btnNewButton.setContentAreaFilled(false);
 		btnNewButton.setOpaque(true);
-		add(btnNewButton, "cell 1 10,alignx center,w 150!");
+		add(btnNewButton, "cell 0 10 2 1,width 150!,alignx center");
 
 	}
 

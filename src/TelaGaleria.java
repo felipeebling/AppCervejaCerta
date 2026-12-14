@@ -95,7 +95,8 @@ public class TelaGaleria extends JPanel {
 				            c.getIbu(),
 				            c.getPaisOrigem(),
 				            c.getFabricante(),
-				            c.getAvaliacao()
+				            c.getAvaliacao(),
+				            c.getQuantidadeAvaliacoes()
 				        });
 				    }
 			}
@@ -122,6 +123,7 @@ public class TelaGaleria extends JPanel {
 		modeloGaleria.addColumn("País");
 		modeloGaleria.addColumn("Fabricante");
 		modeloGaleria.addColumn("Média");
+		modeloGaleria.addColumn("Avaliações");
 
 		tabelaGaleria.setModel(modeloGaleria);
 		scrollPane.setViewportView(tabelaGaleria);

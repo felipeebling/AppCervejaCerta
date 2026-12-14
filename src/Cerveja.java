@@ -12,8 +12,9 @@ public class Cerveja {
 	private double avaliacao;
 	private String comentarios;
 	private int idUsuario;
-	
-	public Cerveja() {} 
+	private int quantidadeAvaliacoes;
+
+	public Cerveja() {}
 	
 	public Cerveja(String nome, String tipo, double teorAlcolico, int ibu, String paisOrigem, String fabricante,
 			String dataDesgustacao, String localDesgustacao, double avaliacao, String comentarios) {
@@ -103,6 +104,12 @@ public class Cerveja {
 	}
 	public void setComentarios(String comentarios) {
 		this.comentarios = comentarios;
+	}
+	public int getQuantidadeAvaliacoes() {
+		return quantidadeAvaliacoes;
+	}
+	public void setQuantidadeAvaliacoes(int quantidadeAvaliacoes) {
+		this.quantidadeAvaliacoes = quantidadeAvaliacoes;
 	}
 	@Override
 	public String toString() {

@@ -25,7 +25,7 @@ public class TelaCadastro extends JFrame {
 	private JButton btCadastrarUsuario;
 	private JButton btCadastrarUsuario_1; 
 
-	public void cadastro() {
+	public void cadastro() { 
 		if (txtEmail.getText().isEmpty() || txtSenha.getText().isEmpty() || txtNome.getText().isEmpty()) {
 			JOptionPane.showMessageDialog(null, "Precha os campos, ou voce ja bebeu?");
 		} else {
@@ -37,10 +37,11 @@ public class TelaCadastro extends JFrame {
 
 			if (ud.adicionar(u)) {
 				JOptionPane.showMessageDialog(null, "Usuario cadastrado!!");
-				TelaPrincipal tlPrincipal = new TelaPrincipal(u);
-				tlPrincipal.setLocationRelativeTo(null);
-				tlPrincipal.setVisible(true);
-				dispose();
+				 TelaLogin tela = new TelaLogin();
+				    tela.setLocationRelativeTo(null);
+				    tela.setVisible(true);
+				    dispose();
+				
 			} else {
 				JOptionPane.showMessageDialog(null, "Erro ao cadastrar!!!!!");
 			}

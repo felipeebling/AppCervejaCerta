@@ -356,8 +356,9 @@ public class CervejaDao {
 
         String sql = "SELECT nome, tipo, teorAlcolico, ibu, "
                    + "paisOrigem, fabricante, "
-                   + "ROUND(AVG(avaliacao), 2) AS media "
-                   + "FROM cerveja ";
+                   + "ROUND(AVG(avaliacao), 2) AS media, "
+                   + "COUNT(*) AS quantidade "
+                   + "FROM cerveja WHERE 1=1 ";
 
         if (!nome.isEmpty()) {
             sql += " AND nome LIKE ?";
@@ -368,7 +369,7 @@ public class CervejaDao {
         }
 
         sql += " GROUP BY nome, tipo, teorAlcolico, ibu, "
-             + "paisOrigem, fabricante ORDER BY avaliacao desc";
+             + "paisOrigem, fabricante ORDER BY media DESC";
 
         try {
 
@@ -397,6 +398,7 @@ public class CervejaDao {
                 c.setPaisOrigem(rs.getString("paisOrigem"));
                 c.setFabricante(rs.getString("fabricante"));
                 c.setAvaliacao(rs.getDouble("media"));
+                c.setQuantidadeAvaliacoes(rs.getInt("quantidade"));
 
                 lista.add(c);
             }
