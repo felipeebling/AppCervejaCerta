@@ -150,7 +150,7 @@ public class CervejaDao {
     public LinkedList<Cerveja> pesquisar(int idUsuario, String nome,
             String tipo, String data, String pais, Double avaliacao) {
     	
-    	System.out.print("dentro do metodo");
+    	//System.out.print("dentro do metodo");
         String sql = "select * from cerveja where idUsuario = ?";
 
         if (nome != null && !nome.isEmpty()) 
@@ -159,7 +159,7 @@ public class CervejaDao {
 
         if (tipo != null && !tipo.isEmpty()) 
             sql += " and tipo = ?";
-        
+         
 
         if (data != null && !data.isEmpty()) 
             sql += " and dataDesgustacao = ?";
@@ -232,7 +232,7 @@ public class CervejaDao {
 
             rs.close();
             stmt.close();
-            System.out.print("antes do retorno");
+           // System.out.print("antes do retorno");
             return lista;
 
         } catch (SQLException e) {
@@ -344,11 +344,17 @@ public class CervejaDao {
             return lista;
 
         } catch (SQLException e) {
-        	System.out.print(e);
+        	//System.out.print(e);
         	return null;
             
         }
     }
+    
+    
+    
+    
+    
+    
     
     public LinkedList<Cerveja> listarGaleria(String nome, String tipo) {
 
