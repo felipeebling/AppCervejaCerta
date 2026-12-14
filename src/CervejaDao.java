@@ -140,6 +140,7 @@ public class CervejaDao {
             return lista;
 
         } catch (SQLException e) {
+        	System.out.print(e);
             throw new RuntimeException(e);
         }
     }
@@ -148,7 +149,8 @@ public class CervejaDao {
     
     public LinkedList<Cerveja> pesquisar(int idUsuario, String nome,
             String tipo, String data, String pais, Double avaliacao) {
-
+    	
+    	System.out.print("dentro do metodo");
         String sql = "select * from cerveja where idUsuario = ?";
 
         if (nome != null && !nome.isEmpty()) 
@@ -230,10 +232,11 @@ public class CervejaDao {
 
             rs.close();
             stmt.close();
-
+            System.out.print("antes do retorno");
             return lista;
 
         } catch (SQLException e) {
+        	System.out.print(e);
             throw new RuntimeException(e);
         }
     }
@@ -267,6 +270,7 @@ public class CervejaDao {
             return lista;
 
         } catch (SQLException e) {
+        	System.out.print(e);
             throw new RuntimeException(e);
         }
     }
@@ -340,7 +344,9 @@ public class CervejaDao {
             return lista;
 
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+        	System.out.print(e);
+        	return null;
+            
         }
     }
     

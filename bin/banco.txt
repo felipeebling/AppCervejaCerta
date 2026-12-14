@@ -26,3 +26,106 @@ CREATE TABLE cerveja (
     PRIMARY KEY (id),
     FOREIGN KEY (idUsuario) REFERENCES usuario(id)
 ) ENGINE = InnoDB;
+
+
+INSERT INTO usuario (nome, email, senha) VALUES
+('Felipe Mendes', 'felipe@gmail.com', '123'),
+('Bernardo Coutinho', 'bernardo@gmail.com', '123'),
+('Lucas Silva', 'lucas@gmail.com', '123');
+
+
+
+INSERT INTO cerveja
+(nome, tipo, teorAlcolico, ibu, paisOrigem, fabricante,
+dataDesgustacao, localDesgustacao, avaliacao, comentarios, idUsuario)
+VALUES
+
+('Heineken', 'Lager', 5.0, 19, 'Holanda', 'Heineken',
+'2026-01-10', 'Casa', 8.5, 'Leve e refrescante', 1),
+
+('Amstel', 'Lager', 4.6, 18, 'Holanda', 'Heineken',
+'2026-01-20', 'Bar', 7.5, 'Bom custo-beneficio', 1),
+
+('Corona Extra', 'Lager', 4.5, 18, 'Mexico', 'Grupo Modelo',
+'2026-02-05', 'Praia', 8.0, 'Refrescante', 1),
+
+('Budweiser', 'American Lager', 5.0, 12, 'Estados Unidos', 'AB InBev',
+'2026-02-15', 'Casa', 7.0, 'Sabor suave', 1),
+
+('Original', 'Pilsen', 4.9, 15, 'Brasil', 'Ambev',
+'2026-03-07', 'Churrasco', 8.5, 'Boa para acompanhar carnes', 1),
+
+('Spaten', 'Munich Helles', 5.2, 21, 'Alemanha', 'Spaten',
+'2026-03-18', 'Restaurante', 9.0, 'Muito equilibrada', 1),
+
+('Eisenbahn IPA', 'IPA', 6.9, 60, 'Brasil', 'Eisenbahn',
+'2026-04-12', 'Casa', 9.2, 'Amargor intenso', 1),
+
+('Eisenbahn Pilsen', 'Pilsen', 4.8, 20, 'Brasil', 'Eisenbahn',
+'2026-04-25', 'Bar', 8.0, 'Sabor agradavel', 1),
+
+('Hoegaarden', 'Witbier', 4.9, 15, 'Belgica', 'Hoegaarden',
+'2026-05-09', 'Restaurante', 9.0, 'Notas citricas', 1),
+
+('Guinness Draught', 'Stout', 4.2, 45, 'Irlanda', 'Guinness',
+'2026-05-20', 'Pub', 9.5, 'Cremosa e encorpada', 1),
+
+('Brahma Duplo Malte', 'Lager', 4.7, 12, 'Brasil', 'Ambev',
+'2026-06-10', 'Casa', 7.8, 'Suave e agradavel', 1),
+
+('Stella Artois', 'Pilsen', 5.0, 24, 'Belgica', 'Stella Artois',
+'2026-06-22', 'Bar', 8.7, 'Amargor equilibrado', 1),
+
+('Colorado Appia', 'Weiss', 5.5, 10, 'Brasil', 'Colorado',
+'2026-07-05', 'Casa', 8.8, 'Leve sabor de mel', 1),
+
+('Colorado Indica', 'IPA', 7.0, 45, 'Brasil', 'Colorado',
+'2026-08-11', 'Pub', 9.3, 'Sabor marcante', 1),
+
+('Patagonia Amber Lager', 'Amber Lager', 4.5, 18, 'Argentina', 'Patagonia',
+'2026-09-15', 'Restaurante', 8.9, 'Notas caramelizadas', 1),
+
+('Paulaner Weissbier', 'Weiss', 5.5, 12, 'Alemanha', 'Paulaner',
+'2026-10-18', 'Bar', 9.4, 'Muito aromatica', 1),
+
+('Heineken', 'Lager', 5.0, 19, 'Holanda', 'Heineken',
+'2026-11-05', 'Casa', 8.0, 'Boa novamente', 1),
+
+('Guinness Draught', 'Stout', 4.2, 45, 'Irlanda', 'Guinness',
+'2026-12-08', 'Pub', 9.8, 'Excelente experiencia', 1),
+
+('Skol', 'Pilsen', 4.7, 8, 'Brasil', 'Ambev',
+'2025-08-12', 'Churrasco', 6.0, 'Sabor simples', 1),
+
+('Brahma Chopp', 'Pilsen', 4.8, 10, 'Brasil', 'Ambev',
+'2025-12-20', 'Casa', 7.0, 'Boa para festas', 1),
+
+('Heineken', 'Lager', 5.0, 19, 'Holanda', 'Heineken',
+'2026-01-08', 'Casa', 9.0, 'Minha favorita', 2),
+
+('Spaten', 'Munich Helles', 5.2, 21, 'Alemanha', 'Spaten',
+'2026-03-20', 'Bar', 8.5, 'Bom sabor', 2),
+
+('Corona Extra', 'Lager', 4.5, 18, 'Mexico', 'Grupo Modelo',
+'2026-05-13', 'Praia', 9.0, 'Muito refrescante', 2),
+
+('Colorado Indica', 'IPA', 7.0, 45, 'Brasil', 'Colorado',
+'2026-07-16', 'Pub', 7.5, 'Amargor forte', 2),
+
+('Stella Artois', 'Pilsen', 5.0, 24, 'Belgica', 'Stella Artois',
+'2026-11-11', 'Restaurante', 8.0, 'Muito boa', 2),
+
+('Brahma Chopp', 'Pilsen', 4.8, 10, 'Brasil', 'Ambev',
+'2026-02-10', 'Casa', 7.0, 'Cerveja tradicional', 3),
+
+('Budweiser', 'American Lager', 5.0, 12, 'Estados Unidos', 'AB InBev',
+'2026-04-18', 'Bar', 8.0, 'Leve e suave', 3),
+
+('Eisenbahn IPA', 'IPA', 6.9, 60, 'Brasil', 'Eisenbahn',
+'2026-06-25', 'Pub', 9.0, 'Otimo amargor', 3),
+
+('Hoegaarden', 'Witbier', 4.9, 15, 'Belgica', 'Hoegaarden',
+'2026-09-07', 'Restaurante', 8.5, 'Sabor diferente', 3),
+
+('Original', 'Pilsen', 4.9, 15, 'Brasil', 'Ambev',
+'2026-12-10', 'Churrasco', 9.0, 'Muito agradavel', 3);

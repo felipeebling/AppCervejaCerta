@@ -57,9 +57,9 @@ public class TelaLogin extends JFrame {
 			 Usuario u = ud.login(txtEmail.getText().trim().toLowerCase(), txtSenha.getText());
 			 
 			 if	(u == null) {
-				 JOptionPane.showMessageDialog(null, "Nao encontramo seu cadastro, verifique email e senha");
+				 JOptionPane.showMessageDialog(null, "Não encontramos seu cadastro, verifique email e senha");
 			 }else {
-				 JOptionPane.showMessageDialog(null, "Alcolotra nao mais anonimo ::  " + u.toString());
+				 JOptionPane.showMessageDialog(null, "Alcolotra não mais anônimo");
 				  TelaPrincipal tPrincipal = new TelaPrincipal(u);
 				   tPrincipal.setVisible(true);
 				   dispose();

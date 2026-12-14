@@ -19,6 +19,33 @@ public class TelaPrincipal extends JFrame {
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
 	private static Usuario usuario;
+	private String[] frases = {
+		    "A vida é curta demais para cerveja ruim.",
+		    "Não é um bar, é um laboratório de degustação.",
+		    "O importante é ter equilíbrio. Entre o malte e o lúpulo.",
+		    "Cerveja gelada, coração aquecido.",
+		    "Degustar também é produzir conhecimento.",
+		    "Minha especialidade é análise de líquidos.",
+		    "Nem toda loira é Pilsen.",
+		    "Cerveja sem avaliação é pesquisa incompleta.",
+		    "O lúpulo nunca me decepcionou.",
+		    "Isso não é um aplicativo, é um currículo cervejeiro.",
+		    "Aqui a única coisa amarga é o IBU.",
+		    "Cada cerveja tem uma história. Registre a sua.",
+		    "Não julgue uma cerveja pelo rótulo.",
+		    "Malte, lúpulo e decisões questionáveis.",
+		    "Em busca da cerveja nota 10.",
+		    "Mais perdido que uma IPA em uma festa de Pilsen.",
+		    "O conhecimento está no fundo do copo.",
+		    "Seu histórico de degustação é patrimônio cultural.",
+		    "Sistema oficialmente movido a malte.",
+		    "Nem só de código vive o programador.",
+		    "Erro 404: cerveja não encontrada.",
+		    "Banco de dados cheio, copo vazio.",
+		    "Java para programar, cerveja para degustar.",
+		    "Fermentando novas ideias desde sempre.",
+		    "A espuma passa, a avaliação fica."
+		};
 
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
@@ -155,15 +182,23 @@ public class TelaPrincipal extends JFrame {
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
-		contentPane.setLayout(new MigLayout("", "[][grow][]", "[][][][grow][]"));
+		contentPane.setLayout(new MigLayout("", "[grow][grow][grow]", "[][][][][grow][]"));
 		
 		JLabel lblNewLabel = new JLabel("Bem vindo " + usuario.getNome());
 		lblNewLabel.setFont(new Font("Arial", Font.PLAIN, 22));
 		contentPane.add(lblNewLabel, "cell 1 2,alignx center");
 		
-		JLabel lblNewLabel_1 = new JLabel("");
-		lblNewLabel_1.setIcon(new ImageIcon(TelaPrincipal.class.getResource("/Imagens/iconeprincipal.png")));
-		contentPane.add(lblNewLabel_1, "cell 1 3");
+		JLabel lbFrase = new JLabel("");
+		lbFrase.setFont(new Font("Arial", Font.PLAIN, 22));
+		contentPane.add(lbFrase, "cell 1 3,alignx center");
+		
+		int n = (int)  (Math.random() * frases.length);
+		lbFrase.setText(frases[n]);		
+		
+		
+		JLabel imagem = new JLabel("");
+		imagem.setIcon(new ImageIcon(TelaPrincipal.class.getResource("/Imagens/telaprincipal.png")));
+		contentPane.add(imagem, "cell 1 4,alignx center");
 
 	}
 

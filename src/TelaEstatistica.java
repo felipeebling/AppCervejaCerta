@@ -65,6 +65,7 @@ public class TelaEstatistica extends JPanel {
 				modeloMedia.setRowCount(0);
 
 				for (String[] linha : listaMedia) {
+					System.out.print(linha);
 				    modeloMedia.addRow(linha);
 				}
 
@@ -76,6 +77,7 @@ public class TelaEstatistica extends JPanel {
 				modeloRanking.setRowCount(0);
 
 				for (String[] linha : listaRanking) {
+					System.out.print(linha);
 				    modeloRanking.addRow(linha);
 				}
 
@@ -87,6 +89,7 @@ public class TelaEstatistica extends JPanel {
 				modeloMes.setRowCount(0);
 
 				for (String[] linha : listaMes) {
+					System.out.print(linha);
 				    modeloMes.addRow(linha);
 				}
 			}
