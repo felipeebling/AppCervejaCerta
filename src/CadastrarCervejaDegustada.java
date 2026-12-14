@@ -1,3 +1,4 @@
+import java.awt.Color;
 import javax.swing.JPanel;
 import net.miginfocom.swing.MigLayout;
 import javax.swing.JLabel;
@@ -54,6 +55,7 @@ public class CadastrarCervejaDegustada extends JPanel {
 	 */
 	public CadastrarCervejaDegustada(Usuario u) {
 		usuario = u;
+		setBackground(new Color(255, 248, 231));
 		setLayout(new MigLayout("", "[107.00][grow]", "[][][][][][][][][][][]"));
 		
 		JLabel lblNome = new JLabel("Nome");
@@ -189,7 +191,11 @@ public class CadastrarCervejaDegustada extends JPanel {
 				
 			}
 		});
-		add(btnNewButton, "cell 1 10");
+		btnNewButton.setBackground(new Color(92, 58, 30));
+		btnNewButton.setForeground(new Color(255, 255, 255));
+		btnNewButton.setContentAreaFilled(false);
+		btnNewButton.setOpaque(true);
+		add(btnNewButton, "cell 1 10,alignx center,w 150!");
 
 	}
 

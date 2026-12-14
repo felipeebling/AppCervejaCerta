@@ -350,6 +350,65 @@ public class CervejaDao {
         }
     }
     
-    
+    public LinkedList<Cerveja> listarGaleria(String nome, String tipo) {
+
+        LinkedList<Cerveja> lista = new LinkedList<Cerveja>();
+
+        String sql = "SELECT nome, tipo, teorAlcolico, ibu, "
+                   + "paisOrigem, fabricante, "
+                   + "ROUND(AVG(avaliacao), 2) AS media "
+                   + "FROM cerveja ";
+
+        if (!nome.isEmpty()) {
+            sql += " AND nome LIKE ?";
+        }
+
+        if (!tipo.equals("Todos")) {
+            sql += " AND tipo = ?";
+        }
+
+        sql += " GROUP BY nome, tipo, teorAlcolico, ibu, "
+             + "paisOrigem, fabricante ORDER BY avaliacao desc";
+
+        try {
+
+            PreparedStatement stmt = this.conexao.prepareStatement(sql);
+
+            int i = 1;
+
+            if (!nome.isEmpty()) {
+                stmt.setString(i++, "%" + nome + "%");
+            }
+
+            if (!tipo.equals("Todos")) {
+                stmt.setString(i++, tipo);
+            }
+
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+
+                Cerveja c = new Cerveja();
+
+                c.setNome(rs.getString("nome"));
+                c.setTipo(rs.getString("tipo"));
+                c.setTeorAlcolico(rs.getDouble("teorAlcolico"));
+                c.setIbu(rs.getInt("ibu"));
+                c.setPaisOrigem(rs.getString("paisOrigem"));
+                c.setFabricante(rs.getString("fabricante"));
+                c.setAvaliacao(rs.getDouble("media"));
+
+                lista.add(c);
+            }
+
+            rs.close();
+            stmt.close();
+
+            return lista;
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
     
 }

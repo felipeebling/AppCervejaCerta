@@ -1,3 +1,4 @@
+import java.awt.Color;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
@@ -29,6 +30,7 @@ public class TelaPerfil extends JPanel {
 		}
 	
 		public void  createContents() {
+			setBackground(new Color(255, 248, 231));
 			setLayout(new MigLayout("", "[][grow]", "[][][][][]"));
 			
 			JLabel lblNewLabel = new JLabel("Nome:");
@@ -59,7 +61,11 @@ public class TelaPerfil extends JPanel {
 				
 				}
 			});
-			add(btnNewButton, "flowx,cell 1 4,alignx center");
+			btnNewButton.setBackground(new Color(92, 58, 30));
+			btnNewButton.setForeground(new Color(255, 255, 255));
+			btnNewButton.setContentAreaFilled(false);
+			btnNewButton.setOpaque(true);
+			add(btnNewButton,"flowx,cell 1 4,alignx center,w 150!");
 			
 			txNome.setText(usuario.getNome());
 			txEmail.setText(usuario.getEmail());

@@ -1,3 +1,4 @@
+import java.awt.Color;
 import java.awt.EventQueue;
 
 import javax.swing.JFrame;
@@ -11,6 +12,7 @@ import javax.swing.JButton;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 import javax.swing.ImageIcon;
+import javax.swing.UIManager;
 
 public class TelaLogin extends JFrame {
 
@@ -29,6 +31,11 @@ public class TelaLogin extends JFrame {
 	 * Launch the application.
 	 */
 	public static void main(String[] args) {
+		try {
+			UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {
@@ -81,6 +88,7 @@ public class TelaLogin extends JFrame {
 		this.contentPane = new JPanel();
 		this.contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(this.contentPane);
+		this.contentPane.setBackground(new Color(255, 248, 231));
 		this.contentPane.setLayout(new MigLayout("", "[grow]", "[][][][][][][][]"));
 		
 		lblNewLabel_3 = new JLabel("");
@@ -110,7 +118,11 @@ public class TelaLogin extends JFrame {
 				Loguin();
 			} 
 		});
-		this.contentPane.add(this.btLogin, "flowx,cell 0 7,alignx center");
+		this.btLogin.setBackground(new Color(92, 58, 30));
+		this.btLogin.setForeground(new Color(255, 255, 255));
+		this.btLogin.setContentAreaFilled(false);
+		this.btLogin.setOpaque(true);
+		this.contentPane.add(this.btLogin,"flowx,cell 0 7,alignx center,w 150!");
 		
 		this.btCadastro = new JButton("Não tenho cadastro");
 		this.btCadastro.addActionListener(new ActionListener() {
@@ -122,7 +134,11 @@ public class TelaLogin extends JFrame {
 				
 			}
 		});
-		this.contentPane.add(this.btCadastro, "cell 0 7");
+		this.btCadastro.setBackground(new Color(92, 58, 30));
+		this.btCadastro.setForeground(new Color(255, 255, 255));
+		this.btCadastro.setContentAreaFilled(false);
+		this.btCadastro.setOpaque(true);
+		this.contentPane.add(this.btCadastro,"cell 0 7,w 150!");
 	}
 
 }

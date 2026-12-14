@@ -1,10 +1,11 @@
+import java.awt.Color;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JLabel;
 import net.miginfocom.swing.MigLayout;
 import javax.swing.JComboBox;
 import javax.swing.DefaultComboBoxModel;
-import java.awt.Button;
+import javax.swing.JButton;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 import java.awt.event.ActionListener;
@@ -18,12 +19,17 @@ public class TelaEstatistica extends JPanel {
 	private JTable tabelaranking;
 	private JTable tabelatotames;
 	private Usuario usuario;
+	private String[] meses = {
+			"0", "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+			"Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
+		};
 
 	/**
 	 * Create the panel.
 	 */
 	public TelaEstatistica(Usuario u) {
 		usuario = u;
+		setBackground(new Color(255, 248, 231));
 		setLayout(new MigLayout("", "[][grow][]", "[][][grow][][][][][][][][][][]"));
 		
 		JLabel lblNewLabel = new JLabel("Ano:");
@@ -37,19 +43,18 @@ public class TelaEstatistica extends JPanel {
 		add(lblNewLabel_1, "cell 1 1");
 		
 		tabelamedia = new JTable();
-		tabelamedia.setModel(new DefaultTableModel(
-			new Object[][] {
-			},
-			new String[] {
-				"Tipo", "Media"
-			}
-		));
+		DefaultTableModel modelo1 = new DefaultTableModel();
+
+		modelo1.addColumn("Tipo");
+		modelo1.addColumn("Media");
+
+		tabelamedia.setModel(modelo1);
 		
 		
 		JScrollPane scrollPane1 = new JScrollPane(tabelamedia);
 		add(scrollPane1, "cell 1 2 1 4,growx,height 200");
 		
-		Button button = new Button("Buscar Dados");
+		JButton button = new JButton("Buscar Dados");
 		button.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				
@@ -65,7 +70,7 @@ public class TelaEstatistica extends JPanel {
 				modeloMedia.setRowCount(0);
 
 				for (String[] linha : listaMedia) {
-					System.out.print(linha);
+					
 				    modeloMedia.addRow(linha);
 				}
 
@@ -77,7 +82,7 @@ public class TelaEstatistica extends JPanel {
 				modeloRanking.setRowCount(0);
 
 				for (String[] linha : listaRanking) {
-					System.out.print(linha);
+					
 				    modeloRanking.addRow(linha);
 				}
 
@@ -89,7 +94,8 @@ public class TelaEstatistica extends JPanel {
 				modeloMes.setRowCount(0);
 
 				for (String[] linha : listaMes) {
-					System.out.print(linha);
+					linha[0] = meses[Integer.parseInt(linha[0])];
+					
 				    modeloMes.addRow(linha);
 				}
 			}
@@ -100,27 +106,33 @@ public class TelaEstatistica extends JPanel {
 		
 		
 		tabelaranking = new JTable();
-		tabelaranking.setModel(new DefaultTableModel(
-			new Object[][] {
-			},
-			new String[] {	
-				"Posição", "Nome","Tipo","Nota"
-			}
-		));
+		DefaultTableModel modelo2 = new DefaultTableModel();
+
+		modelo2.addColumn("Posição");
+		modelo2.addColumn("Nome");
+		modelo2.addColumn("Tipo");
+		modelo2.addColumn("Nota");
+
+		tabelaranking.setModel(modelo2);
 		JScrollPane scrollPane2 = new JScrollPane(tabelaranking);
+		scrollPane2.setBackground(Color.WHITE);
 		add(scrollPane2, "cell 1 7,growx,height 200");
 		
 		tabelatotames = new JTable();
-		tabelatotames.setModel(new DefaultTableModel(
-			new Object[][] {
-			},
-			new String[] {	
-				"Mês", " Quantidade"
-			}
-		));
+		DefaultTableModel modelo3 = new DefaultTableModel();
+
+		modelo3.addColumn("Mês");
+		modelo3.addColumn("Quantidade");
+
+		tabelatotames.setModel(modelo3);
 		JScrollPane scrollPane3 = new JScrollPane(tabelatotames);
+		scrollPane3.setBackground(Color.WHITE);
 		add(scrollPane3, "cell 1 9,growx,height 200");
-		add(button, "cell 1 12,growx");
+		button.setBackground(new Color(92, 58, 30));
+		button.setForeground(new Color(255, 255, 255));
+		button.setContentAreaFilled(false);
+		button.setOpaque(true);
+		add(button, "cell 1 12,alignx center,w 150!");
 
 	}
 

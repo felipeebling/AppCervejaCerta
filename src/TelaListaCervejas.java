@@ -1,3 +1,4 @@
+import java.awt.Color;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 
@@ -67,7 +68,8 @@ public class TelaListaCervejas extends JPanel {
 		usuario = u;
 		System.out.print(u.toString());
 		
-		setLayout(new MigLayout("", "[][103.00,grow][]", "[][][][][][][grow][]"));
+		setBackground(new Color(255, 248, 231));
+		setLayout(new MigLayout("", "[][364.00,grow][grow]", "[][][][][][][grow][grow][]"));
 		
 		JLabel lbNome = new JLabel("Nome");
 		add(lbNome, "cell 0 0,alignx center");
@@ -114,7 +116,11 @@ public class TelaListaCervejas extends JPanel {
 				
 			
 		});
-		add(btPesquisar, "cell 1 5,alignx center");
+		btPesquisar.setBackground(new Color(92, 58, 30));
+		btPesquisar.setForeground(new Color(255, 255, 255));
+		btPesquisar.setContentAreaFilled(false);
+		btPesquisar.setOpaque(true);
+		add(btPesquisar,"cell 0 5 2 1,alignx center,w 150!");
 		table = new JTable();
 
 		DefaultTableModel modelo = new DefaultTableModel();
@@ -130,16 +136,6 @@ public class TelaListaCervejas extends JPanel {
 		JScrollPane scrollPane = new JScrollPane(table);
 		add(scrollPane, "cell 0 6 3 1,grow");
 		
-		JButton btEditar = new JButton("Editar");
-		btEditar.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				
-				alterar();
-				
-			}
-		});
-		add(btEditar, "flowx,cell 1 7");
-		
 		JButton btExcluir = new JButton("Excluir");
 		btExcluir.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -147,7 +143,25 @@ public class TelaListaCervejas extends JPanel {
 			
 			}
 		});
-		add(btExcluir, "cell 1 7");
+		btExcluir.setBackground(new Color(92, 58, 30));
+		btExcluir.setForeground(new Color(255, 255, 255));
+		btExcluir.setContentAreaFilled(false);
+		btExcluir.setOpaque(true);
+		add(btExcluir,"flowx,cell 0 7 3 1,alignx center,w 150!");
+		
+		JButton btVer = new JButton("Ver");
+		btVer.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				alterar();
+				
+				
+			}
+		});
+		btVer.setBackground(new Color(92, 58, 30));
+		btVer.setForeground(new Color(255, 255, 255));
+		btVer.setContentAreaFilled(false);
+		btVer.setOpaque(true);
+		add(btVer,"cell 0 7 3 1,w 150!");
 		
 		table.getColumnModel().getColumn(0).setMaxWidth(40);  
 		table.getColumnModel().getColumn(1).setPreferredWidth(180); 
@@ -175,6 +189,7 @@ public class TelaListaCervejas extends JPanel {
 		}
 
 		Cerveja cerveja = listaceva.get(linha);
+		
         //troca para outro jpanel
 		JFrame frame = (JFrame) SwingUtilities.getWindowAncestor(this);
 		frame.setContentPane(new AlterarCervejaDegustada(cerveja));

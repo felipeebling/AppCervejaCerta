@@ -1,3 +1,4 @@
+import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -56,6 +57,7 @@ public class TelaCadastro extends JFrame {
 		this.contentPane = new JPanel();
 		this.contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(this.contentPane);
+		this.contentPane.setBackground(new Color(255, 248, 231));
 		this.contentPane.setLayout(new MigLayout("", "[grow][grow][grow]", "[][][][][][][][][][]"));
 
 		this.lblNewLabel = new JLabel("Digite seu nome:");
@@ -85,7 +87,11 @@ public class TelaCadastro extends JFrame {
 				cadastro();
 			}
 		});
-		this.contentPane.add(this.btCadastrarUsuario, "cell 1 8,alignx center");
+		this.btCadastrarUsuario.setBackground(new Color(92, 58, 30));
+		this.btCadastrarUsuario.setForeground(new Color(255, 255, 255));
+		this.btCadastrarUsuario.setContentAreaFilled(false);
+		this.btCadastrarUsuario.setOpaque(true);
+		this.contentPane.add(this.btCadastrarUsuario,"cell 1 8,alignx center,w 150!");
 
 		this.btCadastrarUsuario_1 = new JButton("Voltar");
 		this.btCadastrarUsuario_1.addActionListener(new ActionListener() {
@@ -96,6 +102,10 @@ public class TelaCadastro extends JFrame {
 				dispose();
 			}
 		});
-		this.contentPane.add(this.btCadastrarUsuario_1, "cell 1 9,alignx center");
+		this.btCadastrarUsuario_1.setBackground(new Color(92, 58, 30));
+		this.btCadastrarUsuario_1.setForeground(new Color(255, 255, 255));
+		this.btCadastrarUsuario_1.setContentAreaFilled(false);
+		this.btCadastrarUsuario_1.setOpaque(true);
+		this.contentPane.add(this.btCadastrarUsuario_1,"cell 1 9,alignx center,w 150!");
 	}
 }

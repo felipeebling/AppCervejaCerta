@@ -1,3 +1,4 @@
+import java.awt.Color;
 import java.awt.EventQueue;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
@@ -98,6 +99,12 @@ public class TelaPrincipal extends JFrame {
 		btComparar.setFont(new Font("Segoe UI", Font.PLAIN, 12));
 		mnNewMenu_1.add(btComparar);
 		btComparar.setIcon(new ImageIcon(TelaPrincipal.class.getResource("/Imagens/icone_comparar.png")));
+		btComparar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				setContentPane(new TelaComparacao(usuario));
+				setVisible(true);
+			}
+		});
 		
 		JMenuItem BtRegistro = new JMenuItem("Registrar");
 		BtRegistro.addActionListener(new ActionListener() {
@@ -118,7 +125,7 @@ public class TelaPrincipal extends JFrame {
 		menuBar.add(mnNewMenu_6);
 		mnNewMenu_6.setIcon(new ImageIcon(TelaPrincipal.class.getResource("/Imagens/icone_lista.png")));
 		
-		JMenuItem btMinhasDegustacao = new JMenuItem("Historico");
+		JMenuItem btMinhasDegustacao = new JMenuItem("Gerenciamento");
 		btMinhasDegustacao.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				setContentPane(new TelaListaCervejas(u));
@@ -149,6 +156,13 @@ public class TelaPrincipal extends JFrame {
 		mnNewMenu_4.setIcon(new ImageIcon(TelaPrincipal.class.getResource("/Imagens/icone_galeria.png")));
 
 		JMenuItem botaoGaleria = new JMenuItem("Ver Galeria");
+		botaoGaleria.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+				setContentPane(new TelaGaleria());
+				setVisible(true);
+			}
+		});
 		botaoGaleria.setIcon(new ImageIcon(TelaPrincipal.class.getResource("/Imagens/icone_ver_galeria.png")));
 		mnNewMenu_4.add(botaoGaleria);
 		
@@ -171,6 +185,7 @@ public class TelaPrincipal extends JFrame {
 		JMenuItem mntmNewMenuItem = new JMenuItem("Logout");
 		mntmNewMenuItem.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				
 				TelaLogin tLogin = new TelaLogin();
 				tLogin.setLocationRelativeTo(null);
 				tLogin.setVisible(true);
@@ -182,6 +197,7 @@ public class TelaPrincipal extends JFrame {
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
+		contentPane.setBackground(new Color(255, 248, 231));
 		contentPane.setLayout(new MigLayout("", "[grow][grow][grow]", "[][][][][grow][]"));
 		
 		JLabel lblNewLabel = new JLabel("Bem vindo " + usuario.getNome());
